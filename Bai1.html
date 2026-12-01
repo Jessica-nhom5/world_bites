@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 1: Làm quen với trí tuệ nhân tạo - PIXEL CLUB</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ocean-blue: #00a0b5;
+            --banana: #ffef5a;
+            --avocado: #98c54e;
+            --bell-pepper: #14704f;
+            --bubblegum: #f478b0;
+            --bg-color: #e2f8ff;
+            --card-bg: #ffffff;
+            --text-color: #14704f;
+            --border-retro: 3px solid #14704f;
+            --shadow-retro: 4px 4px 0px #14704f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            padding-bottom: 40px;
+        }
+
+        /* Checkerboard Bar */
+        .checkerboard-bar {
+            height: 12px;
+            background: repeating-linear-gradient(
+                45deg,
+                var(--bell-pepper),
+                var(--bell-pepper) 10px,
+                var(--banana) 10px,
+                var(--banana) 20px
+            );
+            border-bottom: 2px solid var(--bell-pepper);
+        }
+
+        /* Header */
+        .pixel-header {
+            background-color: var(--card-bg);
+            border-bottom: var(--border-retro);
+            box-shadow: 0 4px 0px rgba(20, 112, 79, 0.2);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            background-color: var(--banana);
+            color: var(--bell-pepper);
+            padding: 6px 16px;
+            border: 2px solid var(--bell-pepper);
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-bottom: 15px;
+            box-shadow: 2px 2px 0px var(--bell-pepper);
+            transition: transform 0.1s;
+        }
+
+        .back-link:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0px var(--bell-pepper);
+            background-color: var(--avocado);
+            color: #fff;
+        }
+
+        .pixel-header h1 {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 900;
+            font-size: 1.3rem;
+            color: var(--bell-pepper);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .mandatory-quote {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--ocean-blue);
+            background-color: var(--banana);
+            display: inline-block;
+            padding: 4px 12px;
+            border: 2px solid var(--bell-pepper);
+            border-radius: 8px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Retro Window Box */
+        .retro-window {
+            background-color: var(--card-bg);
+            border: var(--border-retro);
+            box-shadow: var(--shadow-retro);
+            border-radius: 12px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .retro-window-header {
+            background-color: var(--ocean-blue);
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: var(--border-retro);
+        }
+
+        .window-title {
+            font-family: 'VT323', monospace;
+            color: #fff;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .window-body {
+            padding: 25px;
+        }
+
+        h2.exercise-title {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 900;
+            font-size: 1.3rem;
+            color: #fff;
+            background-color: var(--avocado);
+            padding: 10px 15px;
+            border: var(--border-retro);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 3px 3px 0px var(--bell-pepper);
+        }
+
+        h3.question-text {
+            font-size: 1.05rem;
+            color: var(--bell-pepper);
+            margin-bottom: 15px;
+            font-weight: 700;
+            background-color: var(--banana);
+            padding: 10px 15px;
+            border: 2px solid var(--bell-pepper);
+            border-radius: 6px;
+        }
+
+        .answer-box {
+            background-color: #f9fefb;
+            border: 2px solid var(--bell-pepper);
+            border-radius: 8px;
+            padding: 15px 18px;
+            box-shadow: 2px 2px 0px rgba(20, 112, 79, 0.15);
+            margin-bottom: 15px;
+        }
+
+        .answer-box p {
+            margin-bottom: 10px;
+        }
+
+        .answer-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .retro-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .retro-list li {
+            background-color: #ffffff;
+            border: 2px solid var(--bell-pepper);
+            border-radius: 6px;
+            padding: 10px 14px;
+            box-shadow: 2px 2px 0px rgba(20, 112, 79, 0.12);
+        }
+
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .sub-card {
+            background-color: #f9fefb;
+            border: 2px solid var(--bell-pepper);
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 2px 2px 0px rgba(20, 112, 79, 0.15);
+        }
+
+        .sub-card h4 {
+            color: var(--ocean-blue);
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .sub-card ul {
+            padding-left: 18px;
+        }
+
+        .sub-card li {
+            margin-bottom: 6px;
+        }
+
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+            margin-top: 12px;
+        }
+
+        .app-field-card {
+            background-color: #f9fefb;
+            border: 2px solid var(--bell-pepper);
+            border-radius: 8px;
+            padding: 14px;
+            box-shadow: 2px 2px 0px rgba(20, 112, 79, 0.15);
+        }
+
+        .app-field-title {
+            font-weight: 900;
+            color: var(--bell-pepper);
+            background-color: var(--banana);
+            display: inline-block;
+            padding: 3px 10px;
+            border: 2px solid var(--bell-pepper);
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .app-field-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .app-field-card li::before {
+            content: "+ ";
+            font-weight: 900;
+            color: var(--ocean-blue);
+        }
+
+        /* Footer */
+        .pixel-footer {
+            text-align: center;
+            margin-top: 50px;
+            background-color: var(--card-bg);
+            border-top: var(--border-retro);
+            padding: 20px;
+        }
+
+        .pixel-footer p {
+            font-size: 0.9rem;
+            color: var(--bell-pepper);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="pixel-header">
+        <div class="checkerboard-bar"></div>
+        <br>
+        <a href="index.html" class="back-link">⬅ Quay lại Trang chủ</a>
+        <h1>BÀI 1: LÀM QUEN VỚI TRÍ TUỆ NHÂN TẠO</h1>
+        <p class="mandatory-quote">Trang web tổng hợp bài tập & thuyết trình môn Tin học 12</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Luyện tập -->
+        <div class="retro-window">
+            <div class="retro-window-header">
+                <span class="window-title">luyen_tap_bai1.txt</span>
+            </div>
+            <div class="window-body">
+                <h2 class="exercise-title">📌 LUYỆN TẬP</h2>
+                <h3 class="question-text">Những năng lực trí tuệ nào được thể hiện trong các ứng dụng dịch máy và trợ lý ảo?</h3>
+                <div class="answer-box">
+                    <p>Trong các ứng dụng dịch máy và trợ lý ảo, có nhiều năng lực trí tuệ nhân tạo được thể hiện bao gồm:</p>
+                    <ul class="retro-list">
+                        <li><strong>Xử lý ngôn ngữ tự nhiên (Natural Language Processing - NLP):</strong> NLP là khả năng của máy tính hiểu, phân tích và tạo ra ngôn ngữ tự nhiên, như tiếng nói hoặc văn bản. Trong ứng dụng dịch máy và trợ lí ảo, NLP giúp máy tính hiểu ý nghĩa của câu và câu trả lời, từ đó có thể dịch hoặc tương tác với người dùng một cách tự nhiên.</li>
+                        <li><strong>Học máy (Machine Learning):</strong> Học máy là một phần quan trọng của các ứng dụng dịch máy và trợ lí ảo. Hệ thống học máy được huấn luyện với dữ liệu lớn để cải thiện khả năng dịch và hiểu ngôn ngữ tự nhiên. Học máy cũng giúp trợ lí ảo học từ kinh nghiệm và tương tác với người dùng một cách thông minh hơn theo thời gian.</li>
+                        <li><strong>Phân tích ngữ cảnh (Contextual Analysis):</strong> Trong việc dịch và tương tác với người dùng, máy tính cần có khả năng phân tích ngữ cảnh để hiểu ý nghĩa của từng từ, câu và văn bản. Điều này giúp tránh hiểu nhầm và tạo ra các dịch văn bản hoặc câu trả lời phù hợp với tình huống cụ thể.</li>
+                        <li><strong>Tính linh hoạt (Flexibility):</strong> Các hệ thống dịch máy và trợ lí ảo cần có khả năng linh hoạt để đối phó với nhiều loại câu hỏi, yêu cầu hoặc tình huống khác nhau từ người dùng. Tính linh hoạt này có thể được đạt được thông qua việc sử dụng các thuật toán và mô hình AI linh hoạt.</li>
+                        <li><strong>Giao diện người-máy tương tác (User-Machine Interaction):</strong> Để trở thành một trợ lí ảo hiệu quả, máy tính cần có khả năng tương tác với người dùng một cách tự nhiên và thuận tiện. Các giao diện người-máy tương tác thông minh giúp trợ lí ảo hiểu và đáp ứng nhanh chóng các yêu cầu của người dùng.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Vận dụng -->
+        <div class="retro-window">
+            <div class="retro-window-header">
+                <span class="window-title">van_dung_tro_ly_ao.txt</span>
+            </div>
+            <div class="window-body">
+                <h2 class="exercise-title">🚀 2. VẬN DỤNG</h2>
+                <h3 class="question-text">Tìm hiểu về khả năng của các trợ lí ảo:</h3>
+                <div class="sub-grid">
+                    <div class="sub-card">
+                        <h4>a) Siri (Apple)</h4>
+                        <ul>
+                            <li>Nhận dạng và phản hồi giọng nói.</li>
+                            <li>Trả lời câu hỏi, tìm kiếm thông tin.</li>
+                            <li>Gọi điện, gửi tin nhắn, đặt báo thức.</li>
+                            <li>Mở ứng dụng, phát nhạc và chỉ đường.</li>
+                            <li>Điều khiển các thiết bị Apple bằng giọng nói.</li>
+                        </ul>
+                    </div>
+                    <div class="sub-card">
+                        <h4>b) Alexa (Amazon)</h4>
+                        <ul>
+                            <li>Trả lời câu hỏi, cung cấp thông tin.</li>
+                            <li>Phát nhạc, đọc tin tức, dự báo thời tiết.</li>
+                            <li>Đặt lịch, nhắc nhở và tạo danh sách mua sắm.</li>
+                            <li>Điều khiển các thiết bị thông minh trong nhà.</li>
+                            <li>Hỗ trợ tìm kiếm và mua sắm trực tuyến.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Một số ứng dụng AI -->
+        <div class="retro-window">
+            <div class="retro-window-header">
+                <span class="window-title">ung_dung_ai_doi_song.txt</span>
+            </div>
+            <div class="window-body">
+                <h2 class="exercise-title">🤖 MỘT SỐ ỨNG DỤNG AI</h2>
+                <div class="apps-grid">
+                    <div class="app-field-card">
+                        <div class="app-field-title">1. Giáo dục</div>
+                        <ul>
+                            <li>Hỗ trợ học tập, giải bài tập và giải thích kiến thức.</li>
+                            <li>Cá nhân hóa lộ trình học.</li>
+                            <li>Tự động chấm bài và đánh giá kết quả.</li>
+                        </ul>
+                    </div>
+                    <div class="app-field-card">
+                        <div class="app-field-title">2. Y tế</div>
+                        <ul>
+                            <li>Hỗ trợ phát hiện và chẩn đoán bệnh.</li>
+                            <li>Phân tích hình ảnh X-quang, MRI.</li>
+                            <li>Hỗ trợ nghiên cứu và phát triển thuốc.</li>
+                        </ul>
+                    </div>
+                    <div class="app-field-card">
+                        <div class="app-field-title">3. Công nghiệp</div>
+                        <ul>
+                            <li>Điều khiển robot tự động.</li>
+                            <li>Kiểm tra chất lượng sản phẩm.</li>
+                            <li>Dự đoán sự cố máy móc.</li>
+                        </ul>
+                    </div>
+                    <div class="app-field-card">
+                        <div class="app-field-title">4. Giao thông</div>
+                        <ul>
+                            <li>Hỗ trợ xe tự lái.</li>
+                            <li>Dự đoán tình trạng ùn tắc.</li>
+                            <li>Tối ưu hóa tuyến đường.</li>
+                        </ul>
+                    </div>
+                    <div class="app-field-card">
+                        <div class="app-field-title">5. Nông nghiệp</div>
+                        <ul>
+                            <li>Phát hiện sâu bệnh trên cây trồng.</li>
+                            <li>Theo dõi độ ẩm và tình trạng đất.</li>
+                            <li>Tối ưu hóa tưới tiêu và chăm sóc cây.</li>
+                        </ul>
+                    </div>
+                    <div class="app-field-card">
+                        <div class="app-field-title">6. Đời sống</div>
+                        <ul>
+                            <li>Trợ lý ảo như ChatGPT, Siri.</li>
+                            <li>Nhận diện khuôn mặt và giọng nói.</li>
+                            <li>Gợi ý phim, nhạc và sản phẩm theo sở thích.</li>
+                        </ul>
+                    </div>
+                    <div class="app-field-card">
+                        <div class="app-field-title">7. An ninh</div>
+                        <ul>
+                            <li>Phát hiện hành vi bất thường.</li>
+                            <li>Nhận diện thư rác và lừa đảo.</li>
+                            <li>Hỗ trợ phát hiện các nguy cơ an ninh mạng.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="pixel-footer">
+        <div class="checkerboard-bar"></div>
+        <br>
+        <p>Trang web tổng hợp bài tập & thuyết trình môn Tin học 12</p>
+        <p>© 2026 PIXEL CLUB. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
