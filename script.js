@@ -1,10 +1,10 @@
 const membersData = [
-    { name: "Đặng Hoài Triệu", avatar: "assets/trieu.jpg", role: "Thành viên", link: "trieu.html" },
-    { name: "Phan Nguyễn Như Phúc", avatar: "assets/nphuc.jpg", role: "Thành viên", link: "phuc.html" },
-    { name: "Dương Phạm Ánh Ngân", avatar: "assets/angan.jpg", role: "Thành viên", link: "angan.html" },
-    { name: "Lê Huỳnh Khánh Ngọc", avatar: "assets/lngoc.jpg", role: "Thành viên", link: "lngoc.html" },
+    { name: "Đặng Hoài Triệu", avatar: "assets/trieu.jpg", role: "Tiên cầm đầu", link: "htriu.html" },
+    { name: "Phan Nguyễn Như Phúc", avatar: "assets/nphuc.jpg", role: "Tiên vai gãy", link: "phuc.html" },
+    { name: "Dương Phạm Ánh Ngân", avatar: "assets/angan.jpg", role: "Tiên điên", link: "angan.html" },
+    { name: "Lê Huỳnh Khánh Ngọc", avatar: "assets/lngoc.jpg", role: "Út Khỉ", link: "kngoc.html" },
     { name: "Dương Bảo Ngọc", avatar: "assets/bngoc.jpg", role: "Thành viên", link: "bngoc.html" },
-    { name: "Huỳnh Thanh Mai", avatar: "assets/tmai.jpg", role: "Thành viên", link: "tmai.html" }
+    { name: "Huỳnh Thanh Mai", avatar: "assets/tmai.jpg", role: "Tiên thú", link: "tmai.html" }
 ];
 
 const assignmentsData = [
@@ -15,7 +15,8 @@ const assignmentsData = [
     { title: "Bài 7: Thực hành tạo trang web đầu tiên", topic: "HTML Cơ bản", description: "Xây dựng trang web đầu tiên với thẻ img và văn bản.", status: "Hoàn thành", statusClass: "status-done", author: "Nhóm 5", link: "Bai7.html" },
     { title: "Bài 8: Định dạng văn bản trên trang web", topic: "HTML & CSS", description: "Thực hành các thẻ định dạng văn bản strong, em và màu sắc chữ.", status: "Hoàn thành", statusClass: "status-done", author: "Nhóm 5", link: "Bai8.html" },
     { title: "Bài 9: Tạo bảng trong trang web", topic: "HTML & CSS Table", description: "Thực hành sử dụng thuộc tính style tạo viền và gộp ô cho bảng.", status: "Hoàn thành", statusClass: "status-done", author: "Nhóm 5", link: "Bai9.html" },
-    { title: "Bài 10: Liên kết trang web", topic: "HTML Links", description: "Thực hành tạo liên kết nội bộ và liên kết ngoài (Facebook).", status: "Hoàn thành", statusClass: "status-done", author: "Nhóm 5", link: "Bai10.html" }
+    { title: "Bài 10: Liên kết trang web", topic: "HTML Links", description: "Thực hành tạo liên kết nội bộ và liên kết ngoài (Facebook).", status: "Hoàn thành", statusClass: "status-done", author: "Nhóm 5", link: "Bai10.html" },
+    { title: "Bài 11: Tạo khung nội tuyến và liên kết đa phương tiện", topic: "HTML Iframe & Media", description: "Tính tỉ lệ kích thước ảnh và nhúng khung YouTube vào trang web.", status: "Hoàn thành", statusClass: "status-done", author: "Nhóm 5", link: "Bai11.html" }
 ];
 
 const presentationsData = [
