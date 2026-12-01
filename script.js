@@ -8,6 +8,7 @@ const membersData = [
 ];
 
 const assignmentsData = [
+    { title: "Bài 1: Làm quen với trí tuệ nhân tạo", topic: "Trí tuệ nhân tạo", description: "Tìm hiểu về trí tuệ nhân tạo", status: "Hoàn thành", statusClass: "status-done", author: "Nhóm 5", link: "Bai1.html" },
     { title: "Bài 3: Một số thiết bị mạng thông dụng", topic: "Mạng máy tính", description: "Tìm hiểu thiết bị mạng gia đình và kết nối di động.", status: "Hoàn thành", statusClass: "status-done", author: "Nhóm 5", link: "Bai3.html" },
     { title: "Bài 4: Giao thức mạng và tên miền", topic: "Giao thức & DNS", description: "Tìm hiểu giao thức gọi điện thoại, địa chỉ IP, DNS và lệnh ping.", status: "Hoàn thành", statusClass: "status-done", author: "Nhóm 5", link: "Bai4.html" },
     { title: "Bài 5: Thực hành chia sẻ tệp và thư mục", topic: "Thực hành mạng", description: "Chia sẻ thư mục quyền Read/Write giữa các máy tính.", status: "Hoàn thành", statusClass: "status-done", author: "Nhóm 5", link: "Bai5.html" },
