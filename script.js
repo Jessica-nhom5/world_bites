@@ -3,7 +3,7 @@ const membersData = [
     { name: "Phan Nguyễn Như Phúc", avatar: "assets/nphuc.jpg", role: "Tiên vai gãy", link: "phuc.html" },
     { name: "Dương Phạm Ánh Ngân", avatar: "assets/angan.jpg", role: "Tiên điên", link: "angan.html" },
     { name: "Lê Huỳnh Khánh Ngọc", avatar: "assets/lngoc.jpg", role: "Út Khỉ", link: "lngoc.html" },
-    { name: "Dương Bảo Ngọc", avatar: "assets/bngoc.jpg", role: "Thành viên", link: "bngoc.html" },
+    { name: "Dương Bảo Ngọc", avatar: "assets/bngoc.jpg", role: "Tiên Techna", link: "bngoc.html" },
     { name: "Huỳnh Thanh Mai", avatar: "assets/tmai.jpg", role: "Tiên thú", link: "tmai.html" }
 ];
 
