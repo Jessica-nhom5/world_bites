@@ -188,7 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ];
     } catch (err) {
         savedMessages = [
-            { name: "Cô giáo Tin Học", text: "Trang web nhóm Sáu bà tiên sáng tạo và rất đẹp mắt!", time: "Hôm nay" }
+            { name: "Người đẹp nhất hành tinh", text: "Trang web nhóm này còn đẹp hơn cả tôi nữa!!!", time: "Hôm nay" }
         ];
     }
 
