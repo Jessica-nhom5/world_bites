@@ -195,6 +195,54 @@
             color: var(--ocean-blue);
         }
 
+        /* Favorite Song Box */
+        .fav-song-box {
+            margin-top: 25px;
+            padding: 18px;
+            background-color: #f9fefb;
+            border: var(--border-retro);
+            border-radius: 10px;
+            box-shadow: 3px 3px 0px rgba(20, 112, 79, 0.2);
+            text-align: center;
+        }
+
+        .fav-song-title {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: var(--bell-pepper);
+            margin-bottom: 12px;
+        }
+
+        .fav-song-box iframe {
+            width: 100%;
+            max-width: 560px;
+            height: 315px;
+            border: 2px solid var(--bell-pepper);
+            border-radius: 8px;
+        }
+
+        .yt-song-link {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 7px 16px;
+            background-color: var(--banana);
+            color: var(--bell-pepper);
+            border: 2px solid var(--bell-pepper);
+            border-radius: 6px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 2px 2px 0px var(--bell-pepper);
+            transition: transform 0.1s;
+        }
+
+        .yt-song-link:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0px var(--bell-pepper);
+            background-color: var(--avocado);
+            color: #fff;
+        }
+
         /* Footer */
         .pixel-footer {
             text-align: center;
@@ -248,6 +296,21 @@
                     <div class="info-item" style="grid-column: 1 / -1;">
                         <strong>Sở thích:</strong> cute phô mai que
                     </div>
+                </div>
+
+                <!-- Bài hát yêu thích -->
+                <div class="fav-song-box">
+                    <div class="fav-song-title">🎵 Bài hát yêu thích của tôi</div>
+                    <iframe
+                        src="https://www.youtube.com/embed/heMYSOZoT3c"
+                        title="Bài hát yêu thích"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                    <br>
+                    <a href="https://www.youtube.com/watch?v=heMYSOZoT3c" target="_blank" rel="noopener noreferrer" class="yt-song-link">
+                        ▶ Nghe bài hát yêu thích của tôi tại YouTube
+                    </a>
                 </div>
             </div>
         </div>
