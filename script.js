@@ -184,11 +184,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
         savedMessages = JSON.parse(localStorage.getItem("pixel_guestbook")) || [
-            { name: "Cô giáo Tin Học", text: "Trang web nhóm Sáu bà tiên sáng tạo và rất đẹp mắt!", time: "Hôm nay" }
+            { name: "Người đẹp nhất hành tinh", text: "Trang web nhóm này còn đẹp hơn cả tôi nữa!!!", time: "Hôm nay" }
         ];
     } catch (err) {
         savedMessages = [
-            { name: "Người đẹp nhất hành tinh", text: "Trang web nhóm này còn đẹp hơn cả tôi nữa!!!", time: "Hôm nay" }
+            { name: "Your name ~~~", text: "Vì trang web quá tuỵt vời nên bạn gửi lời xin chúng tui chỉ dạy", time: "Hôm nay" }
         ];
     }
 
