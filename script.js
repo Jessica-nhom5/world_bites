@@ -1,14 +1,12 @@
-// Dữ liệu 6 thành viên chính thức kèm đường dẫn tiểu sử riêng
 const membersData = [
-    { name: "Đặng Hoài Triệu", avatar: "assets/trieu.jpg", role: "Tiên cầm đầu", link: "htriu.html" },
-    { name: "Phan Nguyễn Như Phúc", avatar: "assets/nphuc.jpg", role: "Tiên vai gãy", link: "phuc.html" },
-    { name: "Dương Phạm Ánh Ngân", avatar: "assets/angan.jpg", role: "Tiên điên", link: "angan.html" },
-    { name: "Lê Huỳnh Khánh Ngọc", avatar: "assets/lngoc.jpg", role: "Út Khỉ", link: "kngoc.html" },
+    { name: "Đặng Hoài Triệu", avatar: "assets/trieu.jpg", role: "Thành viên", link: "trieu.html" },
+    { name: "Phan Nguyễn Như Phúc", avatar: "assets/nphuc.jpg", role: "Thành viên", link: "phuc.html" },
+    { name: "Dương Phạm Ánh Ngân", avatar: "assets/angan.jpg", role: "Thành viên", link: "angan.html" },
+    { name: "Lê Huỳnh Khánh Ngọc", avatar: "assets/lngoc.jpg", role: "Thành viên", link: "lngoc.html" },
     { name: "Dương Bảo Ngọc", avatar: "assets/bngoc.jpg", role: "Thành viên", link: "bngoc.html" },
-    { name: "Huỳnh Thanh Mai", avatar: "assets/tmai.jpg", role: "Tiên thú", link: "tmai.html" }
+    { name: "Huỳnh Thanh Mai", avatar: "assets/tmai.jpg", role: "Thành viên", link: "tmai.html" }
 ];
 
-// Dữ liệu bài tập liên kết các bài 3 đến 10
 const assignmentsData = [
     { title: "Bài 3: Một số thiết bị mạng thông dụng", topic: "Mạng máy tính", description: "Tìm hiểu thiết bị mạng gia đình và kết nối di động.", status: "Hoàn thành", statusClass: "status-done", author: "Nhóm 5", link: "Bai3.html" },
     { title: "Bài 4: Giao thức mạng và tên miền", topic: "Giao thức & DNS", description: "Tìm hiểu giao thức gọi điện thoại, địa chỉ IP, DNS và lệnh ping.", status: "Hoàn thành", statusClass: "status-done", author: "Nhóm 5", link: "Bai4.html" },
@@ -18,7 +16,6 @@ const assignmentsData = [
     { title: "Bài 8: Định dạng văn bản trên trang web", topic: "HTML & CSS", description: "Thực hành các thẻ định dạng văn bản strong, em và màu sắc chữ.", status: "Hoàn thành", statusClass: "status-done", author: "Nhóm 5", link: "Bai8.html" },
     { title: "Bài 9: Tạo bảng trong trang web", topic: "HTML & CSS Table", description: "Thực hành sử dụng thuộc tính style tạo viền và gộp ô cho bảng.", status: "Hoàn thành", statusClass: "status-done", author: "Nhóm 5", link: "Bai9.html" },
     { title: "Bài 10: Liên kết trang web", topic: "HTML Links", description: "Thực hành tạo liên kết nội bộ và liên kết ngoài (Facebook).", status: "Hoàn thành", statusClass: "status-done", author: "Nhóm 5", link: "Bai10.html" }
-    { title: "Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến vào trang web", topic: "Chèn", description: "", status: "Hoàn thành", statusClass: "status-done", author: "Nhóm 5", link: "Bai11.html" }
 ];
 
 const presentationsData = [
@@ -27,7 +24,7 @@ const presentationsData = [
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
-    // --- BỔ SUNG: Hiệu ứng chuột lấp lánh & Âm thanh click pixel ---
+    // 1. Hiệu ứng chuột & âm thanh click
     const symbols = ["⭐", "✨", "💖", "💫"];
     document.addEventListener("mousemove", (e) => {
         if (Math.random() < 0.15) {
@@ -52,40 +49,44 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    const audioCtx = AudioContextClass ? new AudioContextClass() : null;
+
     function playClickSound() {
-        if (audioCtx.state === 'suspended') {
+        if (!audioCtx) return;
+        if (audioCtx.state === "suspended") {
             audioCtx.resume();
         }
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        osc.type = 'square';
+        osc.type = "square";
         osc.frequency.setValueAtTime(440, audioCtx.currentTime);
         osc.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 0.08);
-        
-        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
 
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-        
+
         osc.start();
         osc.stop(audioCtx.currentTime + 0.08);
     }
 
-    document.querySelectorAll("button, a").forEach(el => {
-        el.addEventListener("click", playClickSound);
+    document.addEventListener("click", (e) => {
+        if (e.target.closest("button, a")) {
+            playClickSound();
+        }
     });
-    // --- HẾT PHẦN BỔ SUNG HIỆU ỨNG ---
 
-    // 1. Chuyển đổi tab Navigation
+    // 2. Chuyển đổi tab Navigation
     const navButtons = document.querySelectorAll(".nav-btn");
     const sections = document.querySelectorAll(".content-section");
 
-    navButtons.forEach(btn => {
+    navButtons.forEach((btn) => {
         btn.addEventListener("click", () => {
-            navButtons.forEach(b => b.classList.remove("active"));
-            sections.forEach(s => s.classList.remove("active"));
+            navButtons.forEach((b) => b.classList.remove("active"));
+            sections.forEach((s) => s.classList.remove("active"));
 
             btn.classList.add("active");
             const targetId = btn.getAttribute("data-target");
@@ -96,10 +97,10 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // 2. Render Thành viên (có nút Xem tiểu sử riêng)
+    // 3. Render Thành viên
     const membersContainer = document.getElementById("members-container");
     if (membersContainer) {
-        membersContainer.innerHTML = membersData.map(m => `
+        membersContainer.innerHTML = membersData.map((m) => `
             <div class="member-card">
                 <div class="avatar-wrapper">
                     <img src="${m.avatar}" alt="${m.name}" onerror="this.onerror=null; this.src='https://via.placeholder.com/150/ffef5a/14704f?text=PIXEL';">
@@ -113,12 +114,12 @@ document.addEventListener("DOMContentLoaded", () => {
         `).join("");
     }
 
-    // 3. Render Bài tập
+    // 4. Render Bài tập
     const assignmentsContainer = document.getElementById("assignments-container");
     function renderAssignments(filter = "") {
         if (!assignmentsContainer) return;
-        const filtered = assignmentsData.filter(a => a.title.toLowerCase().includes(filter.toLowerCase()));
-        assignmentsContainer.innerHTML = filtered.length ? filtered.map(a => `
+        const filtered = assignmentsData.filter((a) => a.title.toLowerCase().includes(filter.toLowerCase()));
+        assignmentsContainer.innerHTML = filtered.length ? filtered.map((a) => `
             <div class="retro-card">
                 <div>
                     <div class="card-header-info">
@@ -144,12 +145,12 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 4. Render Thuyết trình
+    // 5. Render Thuyết trình
     const presentationsContainer = document.getElementById("presentations-container");
     function renderPresentations(filter = "") {
         if (!presentationsContainer) return;
-        const filtered = presentationsData.filter(p => p.title.toLowerCase().includes(filter.toLowerCase()));
-        presentationsContainer.innerHTML = filtered.length ? filtered.map(p => `
+        const filtered = presentationsData.filter((p) => p.title.toLowerCase().includes(filter.toLowerCase()));
+        presentationsContainer.innerHTML = filtered.length ? filtered.map((p) => `
             <div class="retro-card">
                 <div>
                     <div class="card-header-info">
@@ -175,17 +176,24 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // --- BỔ SUNG: 6. Tính năng Sổ lưu bút (Guestbook) ---
+    // 6. Sổ lưu bút
     const guestbookForm = document.getElementById("guestbook-form");
     const messagesList = document.getElementById("messages-list");
+    let savedMessages = [];
 
-    let savedMessages = JSON.parse(localStorage.getItem("pixel_guestbook")) || [
-        { name: "Cô giáo Tin Học", text: "Trang web nhóm Sáu bà tiên sáng tạo và rất đẹp mắt!", time: "Hôm nay" }
-    ];
+    try {
+        savedMessages = JSON.parse(localStorage.getItem("pixel_guestbook")) || [
+            { name: "Cô giáo Tin Học", text: "Trang web nhóm Sáu bà tiên sáng tạo và rất đẹp mắt!", time: "Hôm nay" }
+        ];
+    } catch (err) {
+        savedMessages = [
+            { name: "Cô giáo Tin Học", text: "Trang web nhóm Sáu bà tiên sáng tạo và rất đẹp mắt!", time: "Hôm nay" }
+        ];
+    }
 
     function renderMessages() {
         if (!messagesList) return;
-        messagesList.innerHTML = savedMessages.map(m => `
+        messagesList.innerHTML = savedMessages.map((m) => `
             <div style="background: #fff; border: 2px solid #14704f; padding: 10px; border-radius: 6px; box-shadow: 2px 2px 0px rgba(20,112,79,0.2);">
                 <strong style="color: #00a0b5;">👤 ${m.name}</strong> <span style="font-size: 0.75rem; color: #888; float: right;">${m.time}</span>
                 <p style="margin-top: 5px; font-size: 0.95rem; color: #333;">${m.text}</p>
@@ -197,37 +205,56 @@ document.addEventListener("DOMContentLoaded", () => {
     if (guestbookForm) {
         guestbookForm.addEventListener("submit", (e) => {
             e.preventDefault();
-            const name = document.getElementById("guest-name").value.trim();
-            const text = document.getElementById("guest-msg").value.trim();
+            const nameInput = document.getElementById("guest-name");
+            const msgInput = document.getElementById("guest-msg");
+            const name = nameInput ? nameInput.value.trim() : "";
+            const text = msgInput ? msgInput.value.trim() : "";
             if (name && text) {
                 savedMessages.unshift({ name, text, time: new Date().toLocaleDateString("vi-VN") });
-                localStorage.setItem("pixel_guestbook", JSON.stringify(savedMessages));
+                try {
+                    localStorage.setItem("pixel_guestbook", JSON.stringify(savedMessages));
+                } catch (err) {
+                    // Bỏ qua lỗi lưu trữ nếu trình duyệt chặn
+                }
                 renderMessages();
                 guestbookForm.reset();
             }
         });
     }
-// --- 7. Mini-game Catcher (Hứng Điểm 10) ---
+
+    // 7. Mini-game Catcher
     const basket = document.getElementById("player-basket");
     const item = document.getElementById("falling-item");
-    const container = document.getElementById("game-canvas-container");
+    const gameContainer = document.getElementById("game-canvas-container");
     const scoreDisplay = document.getElementById("game-score");
     const startBtn = document.getElementById("start-game-btn");
 
-    let gameInterval;
+    let gameInterval = null;
     let score = 0;
     let basketX = 200;
-    let itemX = 150, itemY = 0;
+    let itemX = 150;
+    let itemY = 0;
     let isPlaying = false;
 
-    if (startBtn && container) {
-        // Lắng nghe di chuyển chuột điều khiển giỏ
-        container.addEventListener("mousemove", (e) => {
+    function resetGameItem() {
+        itemY = 0;
+        if (gameContainer && item) {
+            itemX = Math.random() * Math.max(20, gameContainer.clientWidth - 40);
+            item.style.top = itemY + "px";
+            item.style.left = itemX + "px";
+            item.innerText = Math.random() > 0.3 ? "⭐" : "🍏";
+        }
+    }
+
+    if (startBtn && gameContainer && basket && item) {
+        gameContainer.addEventListener("mousemove", (e) => {
             if (!isPlaying) return;
-            const rect = container.getBoundingClientRect();
+            const rect = gameContainer.getBoundingClientRect();
             basketX = e.clientX - rect.left - 35;
             if (basketX < 0) basketX = 0;
-            if (basketX > container.clientWidth - 70) basketX = container.clientWidth - 70;
+            if (basketX > gameContainer.clientWidth - 70) {
+                basketX = gameContainer.clientWidth - 70;
+            }
             basket.style.left = basketX + "px";
         });
 
@@ -235,67 +262,36 @@ document.addEventListener("DOMContentLoaded", () => {
             if (isPlaying) return;
             isPlaying = true;
             score = 0;
-            scoreDisplay.innerText = score;
+            if (scoreDisplay) scoreDisplay.innerText = score;
             startBtn.style.display = "none";
-            resetItem();
+            resetGameItem();
 
-            // Xóa interval cũ nếu có để tránh chạy chồng chéo
             if (gameInterval) clearInterval(gameInterval);
 
             gameInterval = setInterval(() => {
                 if (!isPlaying) return;
-                itemY += 4; // Tốc độ rơi
+                itemY += 4;
                 item.style.top = itemY + "px";
                 item.style.left = itemX + "px";
 
-                // Vị trí đáy của giỏ (cách đáy khung 35px)
-                const basketTop = container.clientHeight - 35;
+                const basketTop = gameContainer.clientHeight - 35;
 
-                // Khi vật phẩm rơi tới tầm của giỏ
                 if (itemY >= basketTop && itemY <= basketTop + 15) {
-                    // Kiểm tra xem có bắt trúng giỏ không (giỏ rộng 70px)
                     if (itemX + 15 >= basketX && itemX <= basketX + 70) {
                         score += 10;
-                        scoreDisplay.innerText = score;
-                        resetItem();
+                        if (scoreDisplay) scoreDisplay.innerText = score;
+                        resetGameItem();
                     }
                 }
 
-                // Nếu rơi chạm đáy khung mà không bắt được -> tạo vật phẩm mới
-                if (itemY >= container.clientHeight - 20) {
-                    resetItem();
+                if (itemY >= gameContainer.clientHeight - 20) {
+                    resetGameItem();
                 }
             }, 25);
         });
     }
 
-    function resetItem() {
-        itemY = 0;
-        if (container) {
-            itemX = Math.random() * (container.clientWidth - 40);
-        }
-        item.style.top = itemY + "px";
-        item.style.left = itemX + "px";
-        item.innerText = Math.random() > 0.3 ? "⭐" : "🍏";
-    }
-    
-    function resetItem() {
-        itemY = 0;
-        if (container) {
-            itemX = Math.random() * (container.clientWidth - 40);
-        }
-        item.style.top = itemY + "px";
-        item.style.left = itemX + "px";
-        item.innerText = Math.random() > 0.3 ? "⭐" : "🍏";
-    }
-
-    function resetItem() {
-        itemY = 0;
-        itemX = Math.random() * (container.clientWidth - 40);
-        item.innerText = Math.random() > 0.3 ? "⭐" : "🍏";
-    }
-
-    // 5. Cập nhật Thống kê tự động
+    // 8. Cập nhật Thống kê tự động
     const statMembers = document.getElementById("stat-members");
     const statAssignments = document.getElementById("stat-assignments");
     const statPresentations = document.getElementById("stat-presentations");
