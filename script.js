@@ -224,72 +224,236 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 7. Mini-game Catcher
-    const basket = document.getElementById("player-basket");
-    const item = document.getElementById("falling-item");
+    // --- 7. Mini-game Gõ Chữ Retro (Type Rush - Kho từ lớn & Chống lặp) ---
     const gameContainer = document.getElementById("game-canvas-container");
     const scoreDisplay = document.getElementById("game-score");
     const startBtn = document.getElementById("start-game-btn");
 
-    let gameInterval = null;
-    let score = 0;
-    let basketX = 200;
-    let itemX = 150;
-    let itemY = 0;
-    let isPlaying = false;
+    // Ẩn giỏ & vật rơi cũ nếu còn tồn tại trong HTML
+    const oldBasket = document.getElementById("player-basket");
+    const oldItem = document.getElementById("falling-item");
+    if (oldBasket) oldBasket.style.display = "none";
+    if (oldItem) oldItem.style.display = "none";
 
-    function resetGameItem() {
-        itemY = 0;
-        if (gameContainer && item) {
-            itemX = Math.random() * Math.max(20, gameContainer.clientWidth - 40);
-            item.style.top = itemY + "px";
-            item.style.left = itemX + "px";
-            item.innerText = Math.random() > 0.3 ? "⭐" : "🍏";
+    const wordBank = [
+        // Thuật ngữ Tin học 12 / Web / AI
+        "iframe", "embed", "pixel", "retro", "syntaxerror", "localhost",
+        "localstorage", "hyperlink", "protocol", "domain", "browser",
+        "responsive", "viewport", "thumbnail", "fullscreen", "audio",
+        "machinelearning", "chatbot", "assistant", "algorithm", "database",
+        "index", "script", "github", "commit", "deploy", "console", "debug",
+        "404", "html", "css", "dns", "ping", "nlp", "siri", "alexa",
+        // Từ khóa vui nhộn & thành viên Sáu bà tiên
+        "sau ba tien", "tien cam dau", "tien vai gay", "tien dien",
+        "tien thu", "tien cong nghe", "tecna", "ut khi", "phucphan",
+        "hoai trieu", "anh ngan", "khanh ngoc", "bao ngoc", "thanh mai",
+        "doc than vui tinh", "yeu anh nhat tren doi", "chuyen gioi nu pkl",
+        "choay that choay", "cute pho mai que", "nhung chuong trinh hay"
+    ];
+
+    let wordDeck = [];
+    let currentWord = "";
+    let lastWord = "";
+    let score = 0;
+    let combo = 0;
+    let timeLeft = 45; // Tổng thời gian 1 ván (giây)
+    let wordTimeLeft = 6; // Thời gian cho từng từ (giây)
+    let isTypingPlaying = false;
+    let gameTimerId = null;
+
+    // Tạo giao diện Type Rush bên trong khung game
+    let typeArena = document.getElementById("type-rush-arena");
+    if (!typeArena && gameContainer) {
+        gameContainer.style.display = "flex";
+        gameContainer.style.flexDirection = "column";
+        gameContainer.style.justifyContent = "center";
+        gameContainer.style.alignItems = "center";
+        gameContainer.style.padding = "16px";
+        gameContainer.style.gap = "10px";
+
+        typeArena = document.createElement("div");
+        typeArena.id = "type-rush-arena";
+        typeArena.style.cssText = "width:100%;max-width:520px;text-align:center;background:#ffffff;border:3px solid #14704f;border-radius:10px;padding:16px;box-shadow:3px 3px 0px #14704f;";
+        typeArena.innerHTML = `
+            <div style="display:flex;justify-content:space-between;font-weight:700;font-size:0.9rem;color:#00a0b5;margin-bottom:8px;">
+                <span id="tr-round-time">⏱️ Giờ: 45s</span>
+                <span id="tr-combo">🔥 Combo: x0</span>
+                <span id="tr-word-bar">⏳ Từ: 6.0s</span>
+            </div>
+            <div id="tr-target-word" style="font-family:'VT323',monospace;font-size:2.2rem;letter-spacing:2px;color:#14704f;background:#ffef5a;border:2px solid #14704f;border-radius:8px;padding:8px 12px;margin-bottom:10px;word-break:break-word;">
+                NHẤN BẮT ĐẦU ĐỂ GÕ CHỮ
+            </div>
+            <input
+                id="tr-input"
+                type="text"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="Gõ từ hiển thị ở trên rồi nhấn Enter (hoặc gõ đúng là ăn điểm)..."
+                disabled
+                style="width:100%;padding:10px 12px;font-size:1rem;font-family:'Quicksand',sans-serif;font-weight:700;border:2px solid #14704f;border-radius:8px;color:#14704f;outline:none;"
+            />
+            <div id="tr-feedback" style="margin-top:8px;min-height:22px;font-size:0.9rem;font-weight:700;color:#14704f;"></div>
+        `;
+        gameContainer.appendChild(typeArena);
+    }
+
+    const roundTimeEl = document.getElementById("tr-round-time");
+    const comboEl = document.getElementById("tr-combo");
+    const wordBarEl = document.getElementById("tr-word-bar");
+    const targetWordEl = document.getElementById("tr-target-word");
+    const inputEl = document.getElementById("tr-input");
+    const feedbackEl = document.getElementById("tr-feedback");
+
+    function refillDeck() {
+        wordDeck = [...wordBank];
+        for (let i = wordDeck.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [wordDeck[i], wordDeck[j]] = [wordDeck[j], wordDeck[i]];
+        }
+        // Tránh từ đầu tiên của bộ mới trùng từ vừa chơi xong
+        if (wordDeck.length > 1 && wordDeck[wordDeck.length - 1] === lastWord) {
+            const swapIdx = Math.floor(Math.random() * (wordDeck.length - 1));
+            [wordDeck[wordDeck.length - 1], wordDeck[swapIdx]] = [wordDeck[swapIdx], wordDeck[wordDeck.length - 1]];
         }
     }
 
-    if (startBtn && gameContainer && basket && item) {
-        gameContainer.addEventListener("mousemove", (e) => {
-            if (!isPlaying) return;
-            const rect = gameContainer.getBoundingClientRect();
-            basketX = e.clientX - rect.left - 35;
-            if (basketX < 0) basketX = 0;
-            if (basketX > gameContainer.clientWidth - 70) {
-                basketX = gameContainer.clientWidth - 70;
+    function pickNextWord() {
+        if (wordDeck.length === 0) {
+            refillDeck();
+        }
+        currentWord = wordDeck.pop();
+        lastWord = currentWord;
+        if (targetWordEl) targetWordEl.innerText = currentWord;
+        if (inputEl) {
+            inputEl.value = "";
+            inputEl.focus();
+        }
+        // Từ dài cho thêm chút thời gian
+        wordTimeLeft = Math.min(8.5, Math.max(4.0, 3.8 + currentWord.length * 0.22));
+    }
+
+    function updateTypeHud() {
+        if (roundTimeEl) roundTimeEl.innerText = `⏱️ Giờ: ${Math.ceil(timeLeft)}s`;
+        if (comboEl) comboEl.innerText = `🔥 Combo: x${combo}`;
+        if (wordBarEl) wordBarEl.innerText = `⏳ Từ: ${Math.max(0, wordTimeLeft).toFixed(1)}s`;
+        if (scoreDisplay) scoreDisplay.innerText = score;
+    }
+
+    function finishTypeRush() {
+        isTypingPlaying = false;
+        if (gameTimerId) {
+            clearInterval(gameTimerId);
+            gameTimerId = null;
+        }
+        if (inputEl) {
+            inputEl.disabled = true;
+        }
+        if (targetWordEl) {
+            targetWordEl.innerText = `HẾT GIỜ! TỔNG ĐIỂM: ${score}`;
+        }
+        if (feedbackEl) {
+            feedbackEl.style.color = "#00a0b5";
+            feedbackEl.innerText = `Combo cao nhất lượt này: x${combo}. Bấm nút bên dưới để chơi ván mới!`;
+        }
+        if (startBtn) {
+            startBtn.innerText = "🔄 Chơi lại Type Rush";
+            startBtn.style.display = "inline-block";
+        }
+    }
+
+    function handleCorrectWord() {
+        combo += 1;
+        const lengthBonus = Math.max(10, currentWord.length * 3);
+        const comboBonus = combo >= 2 ? (combo - 1) * 5 : 0;
+        score += lengthBonus + comboBonus;
+        // Cộng thưởng nhẹ 0.8s vào tổng giờ khi gõ trúng
+        timeLeft = Math.min(60, timeLeft + 0.8);
+
+        if (feedbackEl) {
+            feedbackEl.style.color = "#14704f";
+            feedbackEl.innerText = `✨ Chuẩn! +${lengthBonus + comboBonus} điểm (từ "${currentWord}")`;
+        }
+        pickNextWord();
+        updateTypeHud();
+    }
+
+    if (inputEl) {
+        inputEl.addEventListener("input", () => {
+            if (!isTypingPlaying) return;
+            const typed = inputEl.value.trim().toLowerCase();
+            if (typed === currentWord.toLowerCase()) {
+                handleCorrectWord();
             }
-            basket.style.left = basketX + "px";
         });
 
-        startBtn.addEventListener("click", () => {
-            if (isPlaying) return;
-            isPlaying = true;
-            score = 0;
-            if (scoreDisplay) scoreDisplay.innerText = score;
-            startBtn.style.display = "none";
-            resetGameItem();
-
-            if (gameInterval) clearInterval(gameInterval);
-
-            gameInterval = setInterval(() => {
-                if (!isPlaying) return;
-                itemY += 4;
-                item.style.top = itemY + "px";
-                item.style.left = itemX + "px";
-
-                const basketTop = gameContainer.clientHeight - 35;
-
-                if (itemY >= basketTop && itemY <= basketTop + 15) {
-                    if (itemX + 15 >= basketX && itemX <= basketX + 70) {
-                        score += 10;
-                        if (scoreDisplay) scoreDisplay.innerText = score;
-                        resetGameItem();
+        inputEl.addEventListener("keydown", (e) => {
+            if (!isTypingPlaying) return;
+            if (e.key === "Enter") {
+                e.preventDefault();
+                const typed = inputEl.value.trim().toLowerCase();
+                if (typed === currentWord.toLowerCase()) {
+                    handleCorrectWord();
+                } else {
+                    combo = 0;
+                    if (feedbackEl) {
+                        feedbackEl.style.color = "#d9387a";
+                        feedbackEl.innerText = `❌ Chưa khớp "${currentWord}", đổi từ khác nhé!`;
                     }
+                    pickNextWord();
+                    updateTypeHud();
+                }
+            }
+        });
+    }
+
+    if (startBtn && typeArena) {
+        startBtn.addEventListener("click", () => {
+            if (isTypingPlaying) return;
+            isTypingPlaying = true;
+            score = 0;
+            combo = 0;
+            timeLeft = 45;
+            lastWord = "";
+            refillDeck();
+            pickNextWord();
+            updateTypeHud();
+
+            if (inputEl) {
+                inputEl.disabled = false;
+                inputEl.focus();
+            }
+            if (feedbackEl) {
+                feedbackEl.style.color = "#14704f";
+                feedbackEl.innerText = "Gõ đúng chữ trên khung màu vàng để ghi điểm!";
+            }
+            startBtn.style.display = "none";
+
+            if (gameTimerId) clearInterval(gameTimerId);
+            const tickMs = 100;
+            gameTimerId = setInterval(() => {
+                if (!isTypingPlaying) return;
+                timeLeft -= tickMs / 1000;
+                wordTimeLeft -= tickMs / 1000;
+
+                if (wordTimeLeft <= 0) {
+                    combo = 0;
+                    if (feedbackEl) {
+                        feedbackEl.style.color = "#d9387a";
+                        feedbackEl.innerText = `⏰ Hết giờ từ "${currentWord}"! Sang từ mới...`;
+                    }
+                    pickNextWord();
                 }
 
-                if (itemY >= gameContainer.clientHeight - 20) {
-                    resetGameItem();
+                updateTypeHud();
+
+                if (timeLeft <= 0) {
+                    timeLeft = 0;
+                    updateTypeHud();
+                    finishTypeRush();
                 }
-            }, 25);
+            }, tickMs);
         });
     }
 
