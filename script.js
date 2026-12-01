@@ -1,8 +1,8 @@
 const membersData = [
-    { name: "Đặng Hoài Triệu", avatar: "assets/trieu.jpg", role: "Tiên cầm đầu", link: "htriu.html" },
+    { name: "Đặng Hoài Triệu", avatar: "assets/trieu.jpg", role: "Tiên cầm đầu", link: "trieu.html" },
     { name: "Phan Nguyễn Như Phúc", avatar: "assets/nphuc.jpg", role: "Tiên vai gãy", link: "phuc.html" },
     { name: "Dương Phạm Ánh Ngân", avatar: "assets/angan.jpg", role: "Tiên điên", link: "angan.html" },
-    { name: "Lê Huỳnh Khánh Ngọc", avatar: "assets/lngoc.jpg", role: "Út Khỉ", link: "kngoc.html" },
+    { name: "Lê Huỳnh Khánh Ngọc", avatar: "assets/lngoc.jpg", role: "Út Khỉ", link: "lngoc.html" },
     { name: "Dương Bảo Ngọc", avatar: "assets/bngoc.jpg", role: "Thành viên", link: "bngoc.html" },
     { name: "Huỳnh Thanh Mai", avatar: "assets/tmai.jpg", role: "Tiên thú", link: "tmai.html" }
 ];
