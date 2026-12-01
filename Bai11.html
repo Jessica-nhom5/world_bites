@@ -1,1 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 11: Tạo khung nội tuyến và liên kết đa phương tiện - PIXEL CLUB</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ocean-blue: #00a0b5;
+            --banana: #ffef5a;
+            --avocado: #98c54e;
+            --bell-pepper: #14704f;
+            --bubblegum: #f478b0;
+            --bg-color: #e2f8ff;
+            --card-bg: #ffffff;
+            --text-color: #14704f;
+            --border-retro: 3px solid #14704f;
+            --shadow-retro: 4px 4px 0px #14704f;
+        }
 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            padding-bottom: 40px;
+        }
+
+        /* Checkerboard Bar */
+        .checkerboard-bar {
+            height: 12px;
+            background: repeating-linear-gradient(
+                45deg,
+                var(--bell-pepper),
+                var(--bell-pepper) 10px,
+                var(--banana) 10px,
+                var(--banana) 20px
+            );
+            border-bottom: 2px solid var(--bell-pepper);
+        }
+
+        /* Header */
+        .pixel-header {
+            background-color: var(--card-bg);
+            border-bottom: var(--border-retro);
+            box-shadow: 0 4px 0px rgba(20, 112, 79, 0.2);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            background-color: var(--banana);
+            color: var(--bell-pepper);
+            padding: 6px 16px;
+            border: 2px solid var(--bell-pepper);
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-bottom: 15px;
+            box-shadow: 2px 2px 0px var(--bell-pepper);
+            transition: transform 0.1s;
+        }
+
+        .back-link:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0px var(--bell-pepper);
+            background-color: var(--avocado);
+            color: #fff;
+        }
+
+        .pixel-header h1 {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 900;
+            font-size: 1.3rem;
+            color: var(--bell-pepper);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .mandatory-quote {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--ocean-blue);
+            background-color: var(--banana);
+            display: inline-block;
+            padding: 4px 12px;
+            border: 2px solid var(--bell-pepper);
+            border-radius: 8px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Retro Window Box */
+        .retro-window {
+            background-color: var(--card-bg);
+            border: var(--border-retro);
+            box-shadow: var(--shadow-retro);
+            border-radius: 12px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .retro-window-header {
+            background-color: var(--ocean-blue);
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: var(--border-retro);
+        }
+
+        .window-title {
+            font-family: 'VT323', monospace;
+            color: #fff;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .window-body {
+            padding: 25px;
+        }
+
+        h2.exercise-title {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 900;
+            font-size: 1.3rem;
+            color: #fff;
+            background-color: var(--avocado);
+            padding: 10px 15px;
+            border: var(--border-retro);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 3px 3px 0px var(--bell-pepper);
+        }
+
+        h3.question-text {
+            font-size: 1.05rem;
+            color: var(--bell-pepper);
+            margin-bottom: 15px;
+            font-weight: 700;
+            background-color: var(--banana);
+            padding: 10px 15px;
+            border: 2px solid var(--bell-pepper);
+            border-radius: 6px;
+        }
+
+        .answer-box {
+            background-color: #f9fefb;
+            border: 2px solid var(--bell-pepper);
+            border-radius: 8px;
+            padding: 15px 18px;
+            box-shadow: 2px 2px 0px rgba(20, 112, 79, 0.15);
+            margin-bottom: 15px;
+        }
+
+        .answer-box p {
+            margin-bottom: 10px;
+        }
+
+        .answer-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Code Block Styling */
+        pre.code-block {
+            background-color: #14704f;
+            color: #ffef5a;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.95rem;
+            overflow-x: auto;
+            border: 2px solid var(--ocean-blue);
+            margin-top: 10px;
+            margin-bottom: 15px;
+            box-shadow: inset 2px 2px 0px rgba(0,0,0,0.3);
+        }
+
+        .demo-box {
+            background-color: #fff;
+            border: 2px dashed var(--ocean-blue);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        .demo-box iframe {
+            max-width: 100%;
+            border: 2px solid var(--bell-pepper);
+            border-radius: 8px;
+        }
+
+        .yt-link {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 8px 16px;
+            background-color: var(--banana);
+            color: var(--bell-pepper);
+            border: 2px solid var(--bell-pepper);
+            border-radius: 6px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 2px 2px 0px var(--bell-pepper);
+        }
+
+        .yt-link:hover {
+            background-color: var(--avocado);
+            color: #fff;
+        }
+
+        /* Footer */
+        .pixel-footer {
+            text-align: center;
+            margin-top: 50px;
+            background-color: var(--card-bg);
+            border-top: var(--border-retro);
+            padding: 20px;
+        }
+
+        .pixel-footer p {
+            font-size: 0.9rem;
+            color: var(--bell-pepper);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="pixel-header">
+        <div class="checkerboard-bar"></div>
+        <br>
+        <a href="index.html" class="back-link">⬅ Quay lại Trang chủ</a>
+        <h1>BÀI 11: TẠO KHUNG NỘI TUYẾN VÀ LIÊN KẾT ĐA PHƯƠNG TIỆN</h1>
+        <p class="mandatory-quote">Trang web tổng hợp bài tập & thuyết trình môn Tin học 12</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Luyện tập 1 -->
+        <div class="retro-window">
+            <div class="retro-window-header">
+                <span class="window-title">luyen_tap_1.txt</span>
+            </div>
+            <div class="window-body">
+                <h2 class="exercise-title">📌 LUYỆN TẬP 1</h2>
+                <h3 class="question-text">Tính kích thước hiển thị của ảnh trên trang web khi chỉ định chiều rộng width="600" và giữ nguyên tỉ lệ ảnh gốc (720 × 450):</h3>
+                <div class="answer-box">
+                    <p>Khi chỉ định thuộc tính <code>width="600"</code> mà không đặt chiều cao cố định, trình duyệt sẽ tự động tính chiều cao theo tỉ lệ gốc của ảnh.</p>
+                    <p><strong>Tỉ lệ chiều rộng / chiều cao gốc:</strong> 720 / 450 = 8 / 5.</p>
+                    <p><strong>Chiều cao tương ứng:</strong> 600 × (450 / 720) = <strong>375 pixels</strong>.</p>
+                    <p><strong>Kết luận:</strong> Ảnh hiển thị có kích thước <strong>600 pixels</strong> chiều rộng và <strong>375 pixels</strong> chiều cao.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vận dụng -->
+        <div class="retro-window">
+            <div class="retro-window-header">
+                <span class="window-title">van_dung_iframe.html</span>
+            </div>
+            <div class="window-body">
+                <h2 class="exercise-title">🚀 VẬN DỤNG</h2>
+                <h3 class="question-text">Tạo khung nội tuyến và liên kết đến bài hát yêu thích trên YouTube vào trang web giới thiệu bản thân:</h3>
+
+                <pre class="code-block"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="vi"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Giới thiệu bản thân&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Giới thiệu bản thân&lt;/h1&gt;
+    &lt;h2&gt;Bài hát yêu thích của tôi&lt;/h2&gt;
+    &lt;!-- Khung nội tuyến YouTube --&gt;
+    &lt;iframe
+        width="560"
+        height="315"
+        src="https://www.youtube.com/embed/heMYSOZoT3c"
+        title="Bài hát yêu thích"
+        allowfullscreen&gt;
+    &lt;/iframe&gt;
+    &lt;br&gt;
+    &lt;!-- Liên kết đến bài hát --&gt;
+    &lt;a href="https://www.youtube.com/watch?v=heMYSOZoT3c"
+       target="_blank"&gt;
+        Nghe bài hát yêu thích của tôi tại YouTube
+    &lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+                <p style="font-weight: 700; margin-bottom: 6px;">Xem thử trực tiếp trên trang:</p>
+                <div class="demo-box">
+                    <iframe
+                        width="560"
+                        height="315"
+                        src="https://www.youtube.com/embed/heMYSOZoT3c"
+                        title="Bài hát yêu thích"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                    <br>
+                    <a href="https://www.youtube.com/watch?v=heMYSOZoT3c" target="_blank" rel="noopener noreferrer" class="yt-link">
+                        ▶ Nghe bài hát yêu thích của tôi tại YouTube
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="pixel-footer">
+        <div class="checkerboard-bar"></div>
+        <br>
+        <p>Trang web tổng hợp bài tập & thuyết trình môn Tin học 12</p>
+        <p>© 2026 PIXEL CLUB. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
